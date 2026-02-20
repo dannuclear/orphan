@@ -1,0 +1,321 @@
+databaseChangeLog:
+  - changeSet:
+      id: init
+      author: Denis
+      changes:
+        - createTable:
+            tableName: organization
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+              - column:
+                  name: name
+                  type: varchar(255)
+
+              - column:
+                  name: inn
+                  type: char(10)
+
+              - column:
+                  name: kpp
+                  type: char(9)
+
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+              - column:
+                  name: username
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: first_name
+                  type: varchar(50)
+                  constraints:
+                    nullable: true
+
+              - column:
+                  name: surname
+                  type: varchar(50)
+                  constraints:
+                    nullable: true
+
+              - column:
+                  name: patronymic
+                  type: varchar(50)
+                  constraints:
+                    nullable: true
+
+              - column:
+                  name: password
+                  type: char(60)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: enabled
+                  type: boolean
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: authority_string
+                  type: varchar(200)
+                  constraints:
+                    nullable: true
+
+              - column:
+                  name: organization_id
+                  type: integer
+
+        - addForeignKeyConstraint:
+            baseTableName: users
+            baseColumnNames: organization_id
+            constraintName: fk_users_organization_id
+            referencedTableName: organization
+            referencedColumnNames: id
+
+        - createTable:
+            tableName: category
+            columns:
+              - column:
+                  name: id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+
+              - column:
+                  name: name
+                  type: varchar(255)
+
+        - createTable:
+            tableName: social_institution
+            columns:
+              - column:
+                  name: id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: name
+                  type: VARCHAR(1000)
+                  constraints:
+                    nullable: false
+
+        - createTable:
+            tableName: person
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: snils
+                  type: varchar(20)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: surname
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: firstname
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: patronymic
+                  type: varchar(50)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: birthday
+                  type: date
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phone
+                  type: varchar(50)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: email
+                  type: varchar(50)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: inn
+                  type: varchar(12)
+                  constraints:
+                    nullable: true
+                    unique: true
+              - column:
+                  name: passport_series
+                  type: varchar(4)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: passport_number
+                  type: varchar(6)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: passport_issuer
+                  type: varchar(200)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: passport_issuer_code
+                  type: varchar(6)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: passport_issue_date
+                  type: date
+                  constraints:
+                    nullable: true
+              - column:
+                  name: passport_birthplace
+                  type: varchar(200)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: educational_institution
+                  type: varchar(200)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: educational_institution_graduation_date
+                  type: date
+                  constraints:
+                    nullable: true
+              - column:
+                  name: claim_date
+                  type: date
+                  constraints:
+                    nullable: true
+              - column:
+                  name: decision_number
+                  type: varchar(20)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: decision_date
+                  type: date
+                  constraints:
+                    nullable: true
+              - column:
+                  name: notification_number
+                  type: varchar(20)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: notification_date
+                  type: date
+                  constraints:
+                    nullable: true
+              - column:
+                  name: queued
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: queue_number
+                  type: integer
+                  constraints:
+                    nullable: true
+              - column:
+                  name: category_id
+                  type: integer
+                  constraints:
+                    nullable: true
+              - column:
+                  name: social_institution_id
+                  type: integer
+                  constraints:
+                    nullable: true
+              - column:
+                  name: resident_address
+                  type: varchar(500)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: comment
+                  type: varchar(500)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: archive
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: svo
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: disabled_child
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: court_decision
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: archive_reason
+                  type: varchar(500)
+                  constraints:
+                    nullable: true
+
+              - addUniqueConstraint:
+                  columnNames: passport_series, passport_number
+                  tableName: person
+                  constraintName: uk_person_passport
+
+              - addForeignKeyConstraint:
+                  baseTableName: person
+                  baseColumnNames: category_id
+                  constraintName: fk_person_category_id
+                  referencedTableName: category
+                  referencedColumnNames: id
+
+              - addForeignKeyConstraint:
+                  baseTableName: person
+                  baseColumnNames: social_institution_id
+                  constraintName: fk_person_social_institution_id
+                  referencedTableName: social_institution
+                  referencedColumnNames: id

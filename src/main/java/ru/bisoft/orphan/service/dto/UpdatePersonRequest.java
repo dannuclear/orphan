@@ -1,0 +1,52 @@
+package ru.bisoft.orphan.service.dto;
+
+import java.time.LocalDate;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import ru.bisoft.orphan.domain.Category;
+import ru.bisoft.orphan.domain.SocialInstitution;
+
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class UpdatePersonRequest {
+
+    private String snils;
+    private String surname;
+    private String firstname;
+    private String patronymic;
+    private LocalDate birthday;
+    private String phone;
+    private String email;
+    private String inn;
+    private String passportSeries;
+    private String passportNumber;
+    private String passportIssuer;
+    private String passportIssuerCode;
+    private LocalDate passportIssueDate;
+    private String passportBirthplace;
+    private String educationalInstitution;
+    private LocalDate educationalInstitutionGraduationDate;
+    private LocalDate claimDate;
+    private String decisionNumber;
+    private LocalDate decisionDate;
+    private String notificationNumber;
+    private LocalDate notificationDate;
+    private Boolean queued;
+    private String residentAddress;
+
+    private Category category;
+    private SocialInstitution socialInstitution;
+    private String comment;
+    private Boolean archive;
+    private String archiveReason;
+    private Boolean courtDecision;
+    private Boolean svo;
+    private Boolean disabledChild;
+}

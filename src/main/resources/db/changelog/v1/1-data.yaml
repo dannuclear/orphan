@@ -1,0 +1,256 @@
+databaseChangeLog:
+  - changeSet:
+      id: data
+      author: Denis
+      changes:
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "Министерство труда и социального развития КЧР"
+              - column:
+                  name: inn
+                  value: "0901006079"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСЗН Прикубанского района"
+              - column:
+                  name: inn
+                  value: "0917002217"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСР Зеленчукского района"
+              - column:
+                  name: inn
+                  value: "0912000760"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСР Карачаевского городского округа"
+              - column:
+                  name: inn
+                  value: "0902007678"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСР Малокарачаевского района"
+              - column:
+                  name: inn
+                  value: "0916001644"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСР Усть-Джегутинского района"
+              - column:
+                  name: inn
+                  value: "0916001436"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСР Хабезского района"
+              - column:
+                  name: inn
+                  value: "0912000689"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УСЗН города Черкесск"
+              - column:
+                  name: inn
+                  value: "0901006142"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСЗН Адыге-Хабльского района"
+              - column:
+                  name: inn
+                  value: "0917002270"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСЗН Ногайского района"
+              - column:
+                  name: inn
+                  value: "0918001375"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСР Абазинского района"
+              - column:
+                  name: inn
+                  value: "0917013265"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УСЗН Карачаевского района"
+              - column:
+                  name: inn
+                  value: "0916001676"
+
+        - insert:
+            tableName: organization
+            columns:
+              - column:
+                  name: name
+                  value: "УТиСР Урупского района"
+              - column:
+                  name: inn
+                  value: "0912000657"
+
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: admin
+              - column:
+                  name: first_name
+                  value: Имя
+              - column:
+                  name: surname
+                  value: Фамилия
+              - column:
+                  name: patronymic
+                  value: Отчество
+              - column:
+                  name: enabled
+                  valueBoolean: true
+              - column:
+                  name: password
+                  value: "$2a$10$l8NPRkvB.DdQiBEf6zkuXOli50OVBqYPTMiap7QiolbYCVAK6bMeK"
+              - column:
+                  name: authority_string
+                  value: ROLE_ADMIN
+
+        - insert:
+            tableName: category
+            columns:
+              - column: { name: name, value: "Дети сироты" }
+
+        - insert:
+            tableName: category
+            columns:
+              - column: { name: name, value: "Дети, оставшиеся без попечения" }
+
+        - insert:
+            tableName: category
+            columns:
+              - column: { name: name, value: "Лица из числа детей-сирот и детей, оставшихся без попечения" }
+
+
+        - insert:
+            tableName: social_institution
+            columns:
+                - column: { name: name, value: "РГБУЗ «Черкесский городской дом ребенка, специализированный для детей с органическим поражением центральной нервной системы с нарушением психики»" }
+
+        - insert:
+            tableName: social_institution
+            columns:
+                - column: { name: name, value: "Республиканское государственное бюджетное учреждение «Республиканский социально-реабилитационный центр «Надежда» для несовершеннолетних»" }
+
+        - insert:
+            tableName: social_institution
+            columns:
+                - column: { name: name, value: "Республиканское государственное бюджетное учреждение для детей-инвалидов «Республиканский детский дом-интернат для умственно-отсталых детей «Забота»»" }
+
+        - insert:
+            tableName: social_institution
+            columns:
+                - column: { name: name, value: "Республиканское государственное бюджетное учреждение для детей-инвалидов «Республиканский стационарный реабилитационный центр для детей с ограниченными возможностями «Росинка»»" }
+
+        - insert:
+            tableName: social_institution
+            columns:
+                - column: { name: name, value: "Республиканское государственное казенное учреждение «Государственный республиканский детский дом для детей-сирот и детей, оставшихся без попечения родителей»" }
+                
+        - insert:
+            tableName: person
+            columns:
+              - column: { name: snils, value: "123-456-789 01" }
+              - column: { name: surname, value: "Иванов" }
+              - column: { name: firstname, value: "Иван" }
+              - column: { name: patronymic, value: "Иванович" }
+              - column: { name: birthday, valueDate: "1990-05-12" }
+              - column: { name: phone, value: "+79991234567" }
+              - column: { name: email, value: "ivanov@example.com" }
+              - column: { name: inn, value: "123456789012" }
+              - column: { name: passport_series, value: "4501" }
+              - column: { name: passport_number, value: "123456" }
+              - column: { name: passport_issuer, value: "ОВД Центрального района г. Москвы" }
+              - column: { name: passport_issuer_code, value: "770001" }
+              - column: { name: passport_issue_date, valueDate: "2010-06-15" }
+              - column: { name: passport_birthplace, value: "г. Москва" }
+              - column: { name: educational_institution, value: "МГУ" }
+              - column: { name: educational_institution_graduation_date, valueDate: "2012-06-30" }
+              - column: { name: claim_date, valueDate: "2024-01-10" }
+              - column: { name: decision_number, value: "DEC-001" }
+              - column: { name: decision_date, valueDate: "2024-02-01" }
+              - column: { name: notification_number, value: "NOT-001" }
+              - column: { name: notification_date, valueDate: "2024-02-02" }
+              - column: { name: queued, valueBoolean: true }
+              - column: { name: queue_number, valueNumeric: 15 }
+              - column: { name: resident_address, value: "г. Москва, ул. Ленина, д. 1" }
+
+        - insert:
+            tableName: person
+            columns:
+              - column: { name: snils, value: "987-654-321 00" }
+              - column: { name: surname, value: "Петров" }
+              - column: { name: firstname, value: "Пётр" }
+              - column: { name: patronymic, value: "Петрович" }
+              - column: { name: birthday, valueDate: "1985-09-23" }
+              - column: { name: phone, value: "+79876543210" }
+              - column: { name: email, value: "petrov@example.com" }
+              - column: { name: inn, value: "987654321098" }
+              - column: { name: passport_series, value: "4502" }
+              - column: { name: passport_number, value: "654321" }
+              - column: { name: passport_issuer, value: "ОВД Северного района г. Москвы" }
+              - column: { name: passport_issuer_code, value: "770002" }
+              - column: { name: passport_issue_date, valueDate: "2008-04-11" }
+              - column: { name: passport_birthplace, value: "г. Санкт-Петербург" }
+              - column: { name: educational_institution, value: "СПбГУ" }
+              - column: { name: educational_institution_graduation_date, valueDate: "2007-06-30" }
+              - column: { name: claim_date, valueDate: "2024-03-05" }
+              - column: { name: decision_number, value: "DEC-002" }
+              - column: { name: decision_date, valueDate: "2024-03-20" }
+              - column: { name: notification_number, value: "NOT-002" }
+              - column: { name: notification_date, valueDate: "2024-03-21" }
+              - column: { name: queued, valueBoolean: false }
+              - column: { name: queue_number, valueNumeric: 0 }
+              - column: { name: resident_address, value: "г. Санкт-Петербург, Невский проспект, д. 10" }
